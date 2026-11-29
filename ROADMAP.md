@@ -478,3 +478,11 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] Workflow ilk çalıştırmasının GitHub Actions üzerinde başarılı olduğu doğrulanmalı.
 - [ ] ESLint için repo uyumlu ESLint 9 flat config olmadığı için lint CI'ye dahil edilmedi; ayrı konfigürasyon işi olarak planlanmalı.
 - [ ] Canlı Supabase migration ve dashboard doğrulaması bekliyor; CI bunları doğrulamaz.
+
+
+## 2026-11-29 — Company tablosu tenant RLS ve katalog kontrolü
+- [x] `companies` tablosuna RLS açıldı; authenticated SELECT yalnızca `current_company_id()` ile eşleşen şirketi görür.
+- [x] Şirket kaydını güncelleme `company_admin` rolü ve aynı tenant ID ile sınırlandı; doğrudan INSERT/DELETE yetkileri kaldırıldı (bootstrap RPC SECURITY DEFINER akışı korunur).
+- [x] RLS/policy katalog kontrolü SQL dosyası eklendi: `supabase/tests/tenant_rls_catalog_check.sql`.
+- [ ] Migration canlı Supabase'e uygulanmalı.
+- [ ] Katalog kontrol SQL'i canlı ortamda çalıştırılmalı; gerçek iki-tenant kullanıcı testi ayrıca yapılmalı.
