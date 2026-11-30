@@ -486,3 +486,12 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] RLS/policy katalog kontrolü SQL dosyası eklendi: `supabase/tests/tenant_rls_catalog_check.sql`.
 - [ ] Migration canlı Supabase'e uygulanmalı.
 - [ ] Katalog kontrol SQL'i canlı ortamda çalıştırılmalı; gerçek iki-tenant kullanıcı testi ayrıca yapılmalı.
+
+
+## 2026-11-30 — Tenant ilişkisel bütünlük için legacy veri denetimi
+- [x] `supabase/tests/tenant_relationship_integrity_audit.sql` read-only audit eklendi; müşteri, teklif, sipariş, sözleşme, sevkiyat, ödeme, belge ve alt kayıt ilişkilerinde tenant/customer eşleşme hatalarını listeler.
+- [x] Audit ayrıca composite tenant FK'larının `convalidated` durumunu raporlar; `NOT VALID` FK'ların yeni yazmaları korurken mevcut kayıtları henüz doğrulamadığı açıkça belirtilir.
+- [ ] SQL audit canlı Supabase SQL Editor'da çalıştırılmalı ve ihlal sonuçları sıfır olduğu doğrulanmalı (veya legacy kayıtlar temizlenmeli).
+- [ ] Uygun constraint'ler audit temizlendikten sonra ayrı, kontrollü VALIDATE CONSTRAINT adımıyla doğrulanmalı.
+- [ ] İki tenant ile gerçek runtime testleri yapılmalı.
+**Test durumu:** Bu turda SQL dosyası statik olarak gözden geçirildi; canlı DB'de çalıştırılmadı.
