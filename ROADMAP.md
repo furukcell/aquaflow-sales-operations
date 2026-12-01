@@ -495,3 +495,11 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] Uygun constraint'ler audit temizlendikten sonra ayrı, kontrollü VALIDATE CONSTRAINT adımıyla doğrulanmalı.
 - [ ] İki tenant ile gerçek runtime testleri yapılmalı.
 **Test durumu:** Bu turda SQL dosyası statik olarak gözden geçirildi; canlı DB'de çalıştırılmadı.
+
+
+## 2026-12-01 — RLS katalog regression kontrolü güçlendirildi
+- [x] `supabase/tests/tenant_rls_catalog_check.sql` her tenant tablosunda RLS etkinliğinin yanı sıra `authenticated` rolünün SELECT grant'ini de assert edecek şekilde genişletildi.
+- [x] Tenant kapsamlı SELECT policy kontrolü korunuyor; kontrol policy varlığı/şekli ve grant katmanını birlikte doğruluyor.
+- [ ] SQL kontrolü canlı Supabase SQL Editor'da yetkili rol ile çalıştırılmalı.
+- [ ] İki tenant kullanıcısıyla runtime izolasyon testi yapılmalı; katalog kontrolü bu testi tek başına yerine geçmez.
+**Test durumu:** Dosya değişikliği statik olarak gözden geçirildi; SQL canlı veritabanında çalıştırılmadı.
