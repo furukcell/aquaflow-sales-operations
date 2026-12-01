@@ -12,6 +12,7 @@ declare
   rls_enabled boolean;
   authenticated_oid oid;
   select_policy_ok boolean;
+  select_grant_ok boolean;
 begin
   select oid into authenticated_oid from pg_roles where rolname = 'authenticated';
   if authenticated_oid is null then
@@ -29,6 +30,12 @@ begin
       raise exception 'RLS is disabled on public.%', t;
     end if;
 
+    select has_table_privilege(authenticated_oid, table_oid, 'SELECT')
+      into select_grant_ok;
+    if not select_grant_ok then
+      raise exception 'Authenticated role lacks SELECT privilege on public.%', t;
+    end if;
+
     select exists (
       select 1 from pg_policy p
       where p.polrelid = table_oid
@@ -41,5 +48,5 @@ begin
     end if;
   end loop;
 
-  raise notice 'PASS: RLS enabled and tenant-scoped authenticated SELECT policy found on all % checked tables', array_length(tenant_tables, 1);
+  raise notice 'PASS: RLS enabled, SELECT privilege granted, and tenant-scoped authenticated SELECT policy found on all % checked tables', array_length(tenant_tables, 1);
 end $$;
