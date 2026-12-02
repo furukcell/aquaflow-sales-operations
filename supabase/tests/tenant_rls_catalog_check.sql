@@ -13,6 +13,11 @@ declare
   authenticated_oid oid;
   select_policy_ok boolean;
   select_grant_ok boolean;
+  companies_oid oid;
+  bootstrap_oid oid;
+  anon_oid oid;
+  companies_update_policy_ok boolean;
+  bootstrap_is_definer boolean;
 begin
   select oid into authenticated_oid from pg_roles where rolname = 'authenticated';
   if authenticated_oid is null then
@@ -48,5 +53,50 @@ begin
     end if;
   end loop;
 
-  raise notice 'PASS: RLS enabled, SELECT privilege granted, and tenant-scoped authenticated SELECT policy found on all % checked tables', array_length(tenant_tables, 1);
-end $$;
+  -- The companies table is intentionally writable only through the admin UPDATE policy.
+  select c.oid into companies_oid
+    from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relname = 'companies' and c.relkind = 'r';
+
+  if not has_table_privilege(authenticated_oid, companies_oid, 'UPDATE') then
+    raise exception 'Authenticated role lacks the expected UPDATE grant on public.companies';
+  end if;
+  if has_table_privilege(authenticated_oid, companies_oid, 'INSERT') then
+    raise exception 'Authenticated role must not INSERT directly into public.companies; use bootstrap_company()';
+  end if;
+  if has_table_privilege(authenticated_oid, companies_oid, 'DELETE') then
+    raise exception 'Authenticated role must not DELETE directly from public.companies';
+  end if;
+
+  select exists (
+    select 1 from pg_policy p
+    where p.polrelid = companies_oid
+      and p.polcmd = 'w'
+      and authenticated_oid = any(p.polroles)
+      and pg_get_expr(p.polqual, p.polrelid) ilike '%current_company_id%'
+      and pg_get_expr(p.polqual, p.polrelid) ilike '%current_role%'
+      and pg_get_expr(p.polwithcheck, p.polrelid) ilike '%current_company_id%'
+      and pg_get_expr(p.polwithcheck, p.polrelid) ilike '%current_role%'
+  ) into companies_update_policy_ok;
+  if not companies_update_policy_ok then
+    raise exception 'Missing tenant- and company_admin-scoped UPDATE policy on public.companies';
+  end if;
+
+  bootstrap_oid := to_regprocedure('public.bootstrap_company(text,text)');
+  if bootstrap_oid is null then
+    raise exception 'Missing public.bootstrap_company(text,text)';
+  end if;
+  select p.prosecdef into bootstrap_is_definer from pg_proc p where p.oid = bootstrap_oid;
+  if not bootstrap_is_definer then
+    raise exception 'bootstrap_company() must remain SECURITY DEFINER for the restricted companies INSERT path';
+  end if;
+  if not has_function_privilege(authenticated_oid, bootstrap_oid, 'EXECUTE') then
+    raise exception 'Authenticated role cannot execute bootstrap_company()';
+  end if;
+  select oid into anon_oid from pg_roles where rolname = 'anon';
+  if anon_oid is not null and has_function_privilege(anon_oid, bootstrap_oid, 'EXECUTE') then
+    raise exception 'Anonymous role must not execute bootstrap_company()';
+  end if;
+
+  raise notice 'PASS: tenant SELECT/RLS checks passed for % tables; companies direct-write restrictions and bootstrap RPC checks passed', array_length(tenant_tables, 1);
+end $;
