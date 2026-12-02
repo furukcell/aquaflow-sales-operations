@@ -99,4 +99,4 @@ begin
   end if;
 
   raise notice 'PASS: tenant SELECT/RLS checks passed for % tables; companies direct-write restrictions and bootstrap RPC checks passed', array_length(tenant_tables, 1);
-end $;
+end $$;
