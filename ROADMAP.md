@@ -508,6 +508,7 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 ## 2026-12-02 — Companies doğrudan yazma ve bootstrap RPC regresyon kontrolleri
 - [x] Tenant RLS katalog kontrolüne `companies` tablosu için authenticated UPDATE grant'i, doğrudan INSERT/DELETE yetkisinin bulunmaması ve şirket yöneticisi kapsamlı UPDATE policy kontrolleri eklendi.
 - [x] Şirket oluşturma yolunun `SECURITY DEFINER` `bootstrap_company(text,text)` RPC üzerinden kalması, authenticated rolünün çalıştırabilmesi ve anon rolünün çalıştıramaması denetleniyor.
+- [x] Commit sonrası diff kontrolünde fark edilen DO bloğu kapanış işareti düzeltildi (`$;`).
 - [ ] Genişletilmiş SQL kontrolü canlı Supabase SQL Editor'da yetkili rol ile çalıştırılmalı.
 - [ ] İki tenant hesabıyla şirket oluşturma, şirket adı güncelleme ve başka tenant kaydına erişememe runtime testleri yapılmalı.
 **Test durumu:** SQL değişikliği statik olarak gözden geçirildi; canlı PostgreSQL/Supabase üzerinde çalıştırılmadı.
