@@ -512,3 +512,9 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] Genişletilmiş SQL kontrolü canlı Supabase SQL Editor'da yetkili rol ile çalıştırılmalı.
 - [ ] İki tenant hesabıyla şirket oluşturma, şirket adı güncelleme ve başka tenant kaydına erişememe runtime testleri yapılmalı.
 **Test durumu:** SQL değişikliği statik olarak gözden geçirildi; canlı PostgreSQL/Supabase üzerinde çalıştırılmadı.
+
+
+## 2026-12-03 — Tenant composite FK regresyon kontrolü
+- [x] `tenant_rls_catalog_check.sql` içine 23 beklenen composite tenant foreign key'in katalogda mevcut olduğunu doğrulayan kontrol eklendi.
+- [ ] Kontrol SQL'i canlı/test Supabase veritabanında çalıştırılmalı; bu değişiklik yalnızca GitHub dosyası olarak commit edildi.
+- [ ] `tenant_relationship_integrity_audit.sql` çıktısı temizlenmeli ve uygun legacy constraint'ler ayrı bakım adımında `VALIDATE CONSTRAINT` ile doğrulanmalı.
