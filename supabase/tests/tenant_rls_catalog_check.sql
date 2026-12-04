@@ -18,6 +18,19 @@ declare
   anon_oid oid;
   companies_update_policy_ok boolean;
   bootstrap_is_definer boolean;
+  expected_constraints text[] := array[
+    'offers_customer_company_fk',
+    'orders_customer_company_fk','orders_offer_company_fk','orders_offer_customer_fk',
+    'contracts_customer_company_fk','contracts_order_customer_fk',
+    'shipments_customer_company_fk','shipments_order_customer_fk','shipments_contract_customer_fk',
+    'payments_customer_company_fk','payments_order_customer_fk',
+    'documents_customer_company_fk','documents_offer_company_fk','documents_offer_customer_fk',
+    'documents_order_company_fk','documents_order_customer_fk',
+    'documents_contract_company_fk','documents_contract_customer_fk',
+    'documents_shipment_company_fk','documents_shipment_customer_fk',
+    'offer_items_offer_company_fk','order_items_order_company_fk','contract_files_contract_company_fk'
+  ];
+  constraint_name text;
 begin
   select oid into authenticated_oid from pg_roles where rolname = 'authenticated';
   if authenticated_oid is null then
@@ -100,7 +113,6 @@ begin
 
   -- Ensure every composite tenant relationship constraint is installed.
   -- Validation status is reported separately by tenant_relationship_integrity_audit.sql.
-  declare
     expected_constraints text[] := array[
       'offers_customer_company_fk',
       'orders_customer_company_fk','orders_offer_company_fk','orders_offer_customer_fk',
@@ -125,6 +137,8 @@ begin
       end if;
     end loop;
   end;
+
+
 
   raise notice 'PASS: tenant SELECT/RLS checks passed for % tables; companies direct-write, bootstrap RPC, and composite-FK presence checks passed', array_length(tenant_tables, 1);
 end $$;
