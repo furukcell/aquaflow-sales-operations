@@ -518,3 +518,11 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] `tenant_rls_catalog_check.sql` içine 23 beklenen composite tenant foreign key'in katalogda mevcut olduğunu doğrulayan kontrol eklendi.
 - [ ] Kontrol SQL'i canlı/test Supabase veritabanında çalıştırılmalı; bu değişiklik yalnızca GitHub dosyası olarak commit edildi.
 - [ ] `tenant_relationship_integrity_audit.sql` çıktısı temizlenmeli ve uygun legacy constraint'ler ayrı bakım adımında `VALIDATE CONSTRAINT` ile doğrulanmalı.
+
+
+## 2026-12-04 — Tenant RLS regression SQL sözdizimi düzeltmesi
+- [x] `tenant_rls_catalog_check.sql` içindeki PL/pgSQL blok yapısı düzeltildi: değişken bildirimleri tek dış `DECLARE` bölümüne taşındı; yürütme bölümündeki geçersiz iç içe `DECLARE/BEGIN` kaldırıldı.
+- [x] 23 beklenen composite foreign key kontrolü aynı kontrol mantığı korunarak dış blokta çalışacak hale getirildi.
+- [ ] SQL kontrolü Supabase SQL Editor'da çalıştırılmalı; katalog sonuçları doğrulanmalı.
+- [ ] İki tenant hesabıyla gerçek RLS izolasyon testi yapılmalı.
+**Test durumu:** GitHub dosyası yeniden okundu; tek DECLARE ve tek constraint listesi bulunduğu metinsel olarak kontrol edildi. PostgreSQL üzerinde çalıştırılmadı.
