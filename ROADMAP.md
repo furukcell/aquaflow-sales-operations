@@ -2,6 +2,12 @@
 
 Bu belge, AquaFlow'un ilk prototipten güvenilir bir satış ve operasyon yönetim platformuna dönüşmesi için izlenecek planı gösterir. Tamamlandı olarak işaretlenen maddeler repo içinde temel uygulama/arayüz veya şema düzeyinde mevcut olabilir; `[x]` işaretleri tek başına canlı ortamda test edildiği anlamına gelmez. Test gerektiren maddeler ayrıca not edilmiştir.
 
+
+## Son doğrulanan otomasyon sonucu
+
+- [x] 2026-12-05: GitHub Actions `AquaFlow CI` doğrulandı; commit `165d96e220ae659b1e8333ee9708013914e94e92` için push tetiklemeli iki CI çalışması da başarılı tamamlandı. İlk çalışmanın `validate` job'unda bağımlılık kurulumu ve Next.js production build adımları başarılı.
+- [ ] Supabase üzerinde tenant/RLS katalog kontrolü ve ilişkisel audit henüz çalıştırılmadı; canlı veritabanı doğrulaması bekliyor.
+
 ## Geliştirme stratejisi
 
 Önce baştan sona çalışan temel iş akışını oluşturacağız. İlk hedef; **müşteri → sözleşme → sevkiyat planı → gerçekleşen sevkiyat → belge** sürecini çalışır hale getirmek. Finans, görevler ve raporlama bu sağlam kayıtların üzerine eklenecek.
@@ -221,7 +227,8 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] Görevler (oluşturma, durum değiştirme ve filtreler; test edilmedi)
 - [ ] Görev atama
 - [ ] Görev öncelikleri ve durumları
-- [x] Son tarihe göre sıralama ve gecikmiş görev görünürlüğü (arayüz; test edilmedi)\n- [ ] Son tarihler için otomatik hatırlatmalar
+- [x] Son tarihe göre sıralama ve gecikmiş görev görünürlüğü (arayüz; test edilmedi)
+- [ ] Son tarihler için otomatik hatırlatmalar
 - [ ] Ortak ve kişisel ajanda
 - [ ] Müşteri takip kayıtları
 - [ ] İletişim notları
@@ -238,7 +245,9 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 **Öncelik: Orta-Yüksek**
 
 ### Yapılacaklar
-- [x] Gerçek verilerle çalışan dashboard (Supabase veri bağlantısı mevcut; doğrulanmadı)\n- [x] Görev sayısının sınırlı liste yerine toplam kayıt sayısından hesaplanması (kod düzeyinde düzeltildi; test edilmedi)\n- [x] Finans açık bakiye hesaplamasının mevcut payments şemasındaki amount/status alanlarına uyarlanması (kod düzeyinde düzeltildi; test edilmedi)
+- [x] Gerçek verilerle çalışan dashboard (Supabase veri bağlantısı mevcut; doğrulanmadı)
+- [x] Görev sayısının sınırlı liste yerine toplam kayıt sayısından hesaplanması (kod düzeyinde düzeltildi; test edilmedi)
+- [x] Finans açık bakiye hesaplamasının mevcut payments şemasındaki amount/status alanlarına uyarlanması (kod düzeyinde düzeltildi; test edilmedi)
 - [ ] Satış özeti ve trendler
 - [ ] Sevkiyat özeti
 - [ ] Yaklaşan sevkiyat paneli
@@ -386,7 +395,16 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] Mevcut veri uyuşmazlıklarını tespit etmek için salt-okunur SQL audit dosyası eklendi.
 - [ ] Audit sonuçları temizlendikten sonra kısıtlar VALIDATE CONSTRAINT ile doğrulanmalı; Supabase hedef ortamında migration uygulaması ayrıca yapılmalı.
 - [ ] Tenant izolasyonunun gerçek iki-tenant testleri CI/DB test ortamında yürütülmeli.
-\n\n## 2026-11-26 — Şirket oluşturma akışı hata görünürlüğü\n- [x] Super-admin şirket oluşturma istemci timeout süresi 45 saniyeye çıkarıldı; timeout sonunda kontrol/yenileme uyarısı gösterilir.\n- [x] Edge Function aşama bazlı loglama ve hata yanıtı (stage) eklendi.\n- [x] Kullanıcı adı kontrolü ve rollback adımlarında hata durumları raporlanır.\n- [x] README'ye login route'u ve kaynak kod bağlantısı eklendi.\n- [ ] Edge Function Supabase'e deploy edilip canlı şirket oluşturma uçtan uca test edilmeli.\n- [ ] Uygulama build/lint ve gerçek UI testi yapılmalı.\n
+
+
+## 2026-11-26 — Şirket oluşturma akışı hata görünürlüğü
+- [x] Super-admin şirket oluşturma istemci timeout süresi 45 saniyeye çıkarıldı; timeout sonunda kontrol/yenileme uyarısı gösterilir.
+- [x] Edge Function aşama bazlı loglama ve hata yanıtı (stage) eklendi.
+- [x] Kullanıcı adı kontrolü ve rollback adımlarında hata durumları raporlanır.
+- [x] README'ye login route'u ve kaynak kod bağlantısı eklendi.
+- [ ] Edge Function Supabase'e deploy edilip canlı şirket oluşturma uçtan uca test edilmeli.
+- [ ] Uygulama build/lint ve gerçek UI testi yapılmalı.
+
 
 ## 2026-11-26 — Aktif `/superadmin` oluşturma ekranı hata yönetimi
 - [x] Ekran görüntüsünde kullanılan `app/superadmin/page.tsx` rotası doğrulandı; önceki düzeltme farklı panel dosyasındaydı.
