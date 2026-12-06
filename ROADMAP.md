@@ -544,3 +544,9 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] SQL kontrolü Supabase SQL Editor'da çalıştırılmalı; katalog sonuçları doğrulanmalı.
 - [ ] İki tenant hesabıyla gerçek RLS izolasyon testi yapılmalı.
 **Test durumu:** GitHub dosyası yeniden okundu; tek DECLARE ve tek constraint listesi bulunduğu metinsel olarak kontrol edildi. PostgreSQL üzerinde çalıştırılmadı.
+
+## 2026-12-06 — RLS SELECT policy regresyon kontrolü
+- [x] Tenant SELECT policy kataloğu kontrolü, yalnızca `authenticated` rolüne atanmış ve `current_company_id()` koşulu taşıyan **permissive** policy'leri kabul edecek şekilde sıkılaştırıldı. Restrictive policy tek başına satır erişimi sağlamadığından yanlış pozitif engellendi.
+- [ ] SQL kontrolü Supabase SQL Editor'da yetkili rol ile çalıştırılmalı.
+- [ ] İki tenant kullanıcısıyla runtime izolasyon testi yapılmalı; katalog kontrolü gerçek veri erişim testinin yerine geçmez.
+**Test durumu:** Değişiklik GitHub dosyasında yapıldı; PostgreSQL/Supabase üzerinde çalıştırılmadı.
