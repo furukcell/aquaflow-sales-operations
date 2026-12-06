@@ -58,6 +58,7 @@ begin
       select 1 from pg_policy p
       where p.polrelid = table_oid
         and p.polcmd in ('r','*')
+        and p.polpermissive
         and authenticated_oid = any(p.polroles)
         and pg_get_expr(p.polqual, p.polrelid) ilike '%current_company_id%'
     ) into select_policy_ok;
