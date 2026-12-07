@@ -59,7 +59,16 @@ begin
       where p.polrelid = table_oid
         and p.polcmd in ('r','*')
         and p.polpermissive
-        and authenticated_oid = any(p.polroles)
+        and (
+          0 = any(p.polroles)
+          or authenticated_oid = any(p.polroles)
+          or exists (
+            select 1
+            from unnest(p.polroles) as policy_role(role_oid)
+            where policy_role.role_oid <> 0
+              and pg_has_role(authenticated_oid, policy_role.role_oid, 'MEMBER')
+          )
+        )
         and pg_get_expr(p.polqual, p.polrelid) ilike '%current_company_id%'
     ) into select_policy_ok;
     if not select_policy_ok then
@@ -86,7 +95,16 @@ begin
     select 1 from pg_policy p
     where p.polrelid = companies_oid
       and p.polcmd = 'w'
-      and authenticated_oid = any(p.polroles)
+      and (
+        0 = any(p.polroles)
+        or authenticated_oid = any(p.polroles)
+        or exists (
+          select 1
+          from unnest(p.polroles) as policy_role(role_oid)
+          where policy_role.role_oid <> 0
+            and pg_has_role(authenticated_oid, policy_role.role_oid, 'MEMBER')
+        )
+      )
       and pg_get_expr(p.polqual, p.polrelid) ilike '%current_company_id%'
       and pg_get_expr(p.polqual, p.polrelid) ilike '%current_role%'
       and pg_get_expr(p.polwithcheck, p.polrelid) ilike '%current_company_id%'
