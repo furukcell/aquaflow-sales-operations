@@ -550,3 +550,10 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] SQL kontrolü Supabase SQL Editor'da yetkili rol ile çalıştırılmalı.
 - [ ] İki tenant kullanıcısıyla runtime izolasyon testi yapılmalı; katalog kontrolü gerçek veri erişim testinin yerine geçmez.
 **Test durumu:** Değişiklik GitHub dosyasında yapıldı; PostgreSQL/Supabase üzerinde çalıştırılmadı.
+
+## 2026-12-07 — RLS policy rol kapsamı regresyon düzeltmesi
+- [x] Tenant SELECT ve companies UPDATE policy katalog kontrolleri, yalnızca doğrudan `authenticated` rolüne atanmış policy'leri değil, `PUBLIC` ve authenticated rolünün üyesi olduğu grup rollerine atanmış policy'leri de hesaba katacak şekilde düzeltildi.
+- [x] Böylece PostgreSQL'in policy rol eşleşmesiyle katalog kontrolünün rol kapsamı uyumlu hale getirildi; geçerli PUBLIC/grup policy'leri yanlışlıkla eksik sayılmamalı.
+- [ ] SQL kontrolü Supabase SQL Editor'da yetkili rol ile çalıştırılmalı; gerçek rol üyelikleri ve policy kapsamı canlı katalogda doğrulanmalı.
+- [ ] İki ayrı tenant hesabıyla runtime RLS izolasyon testi yapılmalı.
+**Test durumu:** Değişiklik öncesi/sonrası predicate'ler statik olarak kontrol edildi; PostgreSQL/Supabase üzerinde çalıştırılmadı.
