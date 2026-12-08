@@ -95,6 +95,7 @@ begin
     select 1 from pg_policy p
     where p.polrelid = companies_oid
       and p.polcmd = 'w'
+      and p.polpermissive
       and (
         0 = any(p.polroles)
         or authenticated_oid = any(p.polroles)
