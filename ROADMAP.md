@@ -557,3 +557,10 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] SQL kontrolü Supabase SQL Editor'da yetkili rol ile çalıştırılmalı; gerçek rol üyelikleri ve policy kapsamı canlı katalogda doğrulanmalı.
 - [ ] İki ayrı tenant hesabıyla runtime RLS izolasyon testi yapılmalı.
 **Test durumu:** Değişiklik öncesi/sonrası predicate'ler statik olarak kontrol edildi; PostgreSQL/Supabase üzerinde çalıştırılmadı.
+
+
+## 2026-12-08 — Companies UPDATE policy regresyon kontrolü
+- [x] `tenant_rls_catalog_check.sql` içindeki `companies` UPDATE policy kontrolü yalnızca permissive policy'yi kabul edecek şekilde sıkılaştırıldı; restrictive policy tek başına UPDATE izni sağlamadığından yanlış pozitif önlendi.
+- [ ] Kontrol SQL'i Supabase SQL Editor'da yetkili rolle çalıştırılmalı.
+- [ ] İki tenant hesabıyla şirket güncelleme ve tenant izolasyonu runtime testleri yapılmalı.
+**Test durumu:** GitHub dosya değişikliği commit edildi; bu turda PostgreSQL/Supabase çalıştırma ve CI sonucu doğrulanmadı.
