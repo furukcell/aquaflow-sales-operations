@@ -30,7 +30,7 @@ declare
     'documents_shipment_company_fk','documents_shipment_customer_fk',
     'offer_items_offer_company_fk','order_items_order_company_fk','contract_files_contract_company_fk'
   ];
-  constraint_name text;
+  expected_constraint record;
 begin
   select oid into authenticated_oid from pg_roles where rolname = 'authenticated';
   if authenticated_oid is null then
@@ -133,13 +133,47 @@ begin
 
   -- Ensure every composite tenant relationship constraint is installed.
   -- Validation status is reported separately by tenant_relationship_integrity_audit.sql.
-  foreach constraint_name in array expected_constraints loop
+  -- Check both the constraint name and its owning child table. A same-named
+  -- foreign key on another table must not satisfy this regression check.
+  for expected_constraint in
+    select * from (values
+      ('offers','offers_customer_company_fk'),
+      ('orders','orders_customer_company_fk'),
+      ('orders','orders_offer_company_fk'),
+      ('orders','orders_offer_customer_fk'),
+      ('contracts','contracts_customer_company_fk'),
+      ('contracts','contracts_order_customer_fk'),
+      ('shipments','shipments_customer_company_fk'),
+      ('shipments','shipments_order_customer_fk'),
+      ('shipments','shipments_contract_customer_fk'),
+      ('payments','payments_customer_company_fk'),
+      ('payments','payments_order_customer_fk'),
+      ('documents','documents_customer_company_fk'),
+      ('documents','documents_offer_company_fk'),
+      ('documents','documents_offer_customer_fk'),
+      ('documents','documents_order_company_fk'),
+      ('documents','documents_order_customer_fk'),
+      ('documents','documents_contract_company_fk'),
+      ('documents','documents_contract_customer_fk'),
+      ('documents','documents_shipment_company_fk'),
+      ('documents','documents_shipment_customer_fk'),
+      ('offer_items','offer_items_offer_company_fk'),
+      ('order_items','order_items_order_company_fk'),
+      ('contract_files','contract_files_contract_company_fk')
+    ) as expected(table_name, constraint_name)
+  loop
     if not exists (
-      select 1 from pg_constraint c
-      join pg_namespace n on n.oid = c.connamespace
-      where n.nspname = 'public' and c.conname = constraint_name and c.contype = 'f'
+      select 1
+      from pg_constraint c
+      join pg_class child_table on child_table.oid = c.conrelid
+      join pg_namespace child_schema on child_schema.oid = child_table.relnamespace
+      where child_schema.nspname = 'public'
+        and child_table.relname = expected_constraint.table_name
+        and c.conname = expected_constraint.constraint_name
+        and c.contype = 'f'
     ) then
-      raise exception 'Missing tenant relationship constraint: %', constraint_name;
+      raise exception 'Missing tenant relationship constraint %.% on public.%',
+        expected_constraint.constraint_name, 'foreign key', expected_constraint.table_name;
     end if;
   end loop;
 
