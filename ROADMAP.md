@@ -564,3 +564,10 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] Kontrol SQL'i Supabase SQL Editor'da yetkili rolle çalıştırılmalı.
 - [ ] İki tenant hesabıyla şirket güncelleme ve tenant izolasyonu runtime testleri yapılmalı.
 **Test durumu:** GitHub dosya değişikliği commit edildi; bu turda PostgreSQL/Supabase çalıştırma ve CI sonucu doğrulanmadı.
+
+
+## 2026-12-10 — Composite FK katalog kontrolü tablo kapsamı
+- [x] Tenant RLS regresyon kontrolü artık her beklenen composite foreign key adını doğru child tabloyla eşleştiriyor; başka tabloda aynı isimli bir FK bulunması kontrolü geçiremiyor.
+- [ ] Güncellenen SQL, Supabase SQL Editor veya izole PostgreSQL test veritabanında çalıştırılmalı.
+- [ ] Canlı constraint kolon eşleşmeleri ve `convalidated` durumları ayrıca audit çıktısıyla doğrulanmalı.
+**Test durumu:** SQL değişikliği statik olarak incelendi; PostgreSQL üzerinde çalıştırılmadı.
