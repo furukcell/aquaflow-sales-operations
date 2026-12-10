@@ -18,18 +18,6 @@ declare
   anon_oid oid;
   companies_update_policy_ok boolean;
   bootstrap_is_definer boolean;
-  expected_constraints text[] := array[
-    'offers_customer_company_fk',
-    'orders_customer_company_fk','orders_offer_company_fk','orders_offer_customer_fk',
-    'contracts_customer_company_fk','contracts_order_customer_fk',
-    'shipments_customer_company_fk','shipments_order_customer_fk','shipments_contract_customer_fk',
-    'payments_customer_company_fk','payments_order_customer_fk',
-    'documents_customer_company_fk','documents_offer_company_fk','documents_offer_customer_fk',
-    'documents_order_company_fk','documents_order_customer_fk',
-    'documents_contract_company_fk','documents_contract_customer_fk',
-    'documents_shipment_company_fk','documents_shipment_customer_fk',
-    'offer_items_offer_company_fk','order_items_order_company_fk','contract_files_contract_company_fk'
-  ];
   expected_constraint record;
 begin
   select oid into authenticated_oid from pg_roles where rolname = 'authenticated';
@@ -172,8 +160,8 @@ begin
         and c.conname = expected_constraint.constraint_name
         and c.contype = 'f'
     ) then
-      raise exception 'Missing tenant relationship constraint %.% on public.%',
-        expected_constraint.constraint_name, 'foreign key', expected_constraint.table_name;
+      raise exception 'Missing tenant foreign key % on public.%',
+        expected_constraint.constraint_name, expected_constraint.table_name;
     end if;
   end loop;
 
