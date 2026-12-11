@@ -566,6 +566,13 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 **Test durumu:** GitHub dosya değişikliği commit edildi; bu turda PostgreSQL/Supabase çalıştırma ve CI sonucu doğrulanmadı.
 
 
+
+## 2026-12-11 — Composite FK kolon ve hedef tablo doğrulaması
+- [x] 23 tenant foreign key kontrolü artık child tablo/kolon sırasını, referans verilen parent tabloyu ve parent kolon sırasını da migration tanımıyla karşılaştırır.
+- [ ] Kontrol SQL'i PostgreSQL/Supabase üzerinde çalıştırılmalı; katalog eşleşmeleri canlı şemada doğrulanmalı.
+- [ ] Legacy ilişki audit'i temizlenmeden hiçbir constraint VALIDATE edilmemeli.
+**Test durumu:** Beklenen kolon eşleşmeleri mevcut tenant ilişki migration'ından çıkarıldı ve SQL metnine işlendi; bu turda PostgreSQL çalıştırması yapılmadı.
+
 ## 2026-12-10 — Composite FK katalog kontrolü tablo kapsamı
 - [x] Tenant RLS regresyon kontrolü artık her beklenen composite foreign key adını doğru child tabloyla eşleştiriyor; başka tabloda aynı isimli bir FK bulunması kontrolü geçiremiyor.
 - [ ] Güncellenen SQL, Supabase SQL Editor veya izole PostgreSQL test veritabanında çalıştırılmalı.
