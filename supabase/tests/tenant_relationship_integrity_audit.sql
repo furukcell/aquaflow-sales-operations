@@ -92,17 +92,47 @@ order by check_name, record_id;
 
 -- Constraint catalog status: NOT VALID constraints still enforce new writes,
 -- but existing rows remain unverified until VALIDATE CONSTRAINT is run.
-select conname as constraint_name, conrelid::regclass as table_name, convalidated as validated
-from pg_constraint
-where connamespace='public'::regnamespace
-  and conname in (
-    'offers_customer_company_fk','orders_customer_company_fk','orders_offer_company_fk','orders_offer_customer_fk',
-    'contracts_customer_company_fk','contracts_order_customer_fk',
-    'shipments_customer_company_fk','shipments_order_customer_fk','shipments_contract_customer_fk',
-    'payments_customer_company_fk','payments_order_customer_fk',
-    'documents_customer_company_fk','documents_offer_company_fk','documents_offer_customer_fk',
-    'documents_order_company_fk','documents_order_customer_fk','documents_contract_company_fk','documents_contract_customer_fk',
-    'documents_shipment_company_fk','documents_shipment_customer_fk',
-    'offer_items_offer_company_fk','order_items_order_company_fk','contract_files_contract_company_fk'
-  )
-order by conname;
+-- Drive this report from the expected inventory so missing constraints are visible;
+-- scope each lookup by schema, child table, and constraint name.
+with expected(table_name, constraint_name) as (
+  values
+    ('offers','offers_customer_company_fk'),
+    ('orders','orders_customer_company_fk'),
+    ('orders','orders_offer_company_fk'),
+    ('orders','orders_offer_customer_fk'),
+    ('contracts','contracts_customer_company_fk'),
+    ('contracts','contracts_order_customer_fk'),
+    ('shipments','shipments_customer_company_fk'),
+    ('shipments','shipments_order_customer_fk'),
+    ('shipments','shipments_contract_customer_fk'),
+    ('payments','payments_customer_company_fk'),
+    ('payments','payments_order_customer_fk'),
+    ('documents','documents_customer_company_fk'),
+    ('documents','documents_offer_company_fk'),
+    ('documents','documents_offer_customer_fk'),
+    ('documents','documents_order_company_fk'),
+    ('documents','documents_order_customer_fk'),
+    ('documents','documents_contract_company_fk'),
+    ('documents','documents_contract_customer_fk'),
+    ('documents','documents_shipment_company_fk'),
+    ('documents','documents_shipment_customer_fk'),
+    ('offer_items','offer_items_offer_company_fk'),
+    ('order_items','order_items_order_company_fk'),
+    ('contract_files','contract_files_contract_company_fk')
+)
+select
+  e.constraint_name,
+  format('public.%I', e.table_name) as table_name,
+  case
+    when c.oid is null then 'MISSING'
+    when c.convalidated then 'VALIDATED'
+    else 'NOT VALIDATED'
+  end as validation_status
+from expected e
+left join pg_namespace n on n.nspname = 'public'
+left join pg_class t on t.relnamespace = n.oid and t.relname = e.table_name
+left join pg_constraint c
+  on c.conrelid = t.oid
+ and c.conname = e.constraint_name
+ and c.contype = 'f'
+order by e.table_name, e.constraint_name;
