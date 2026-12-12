@@ -1,5 +1,11 @@
 # AquaFlow — Ürün ve Yazılım Geliştirme Yol Haritası
 
+## 2026-12-12 — İlişkisel audit görünürlüğü
+- [x] Composite tenant FK audit raporu artık beklenen 23 constraint envanterinden üretiliyor; constraint eksikse sessizce listeden kaybolmak yerine `MISSING` gösteriliyor.
+- [x] Constraint durumu public şema + child tablo + constraint adı ile eşleştiriliyor; `VALIDATED` / `NOT VALIDATED` ayrımı korunuyor.
+- [ ] Bu raporu Supabase SQL Editor'da çalıştırıp gerçek sonuçları incele; henüz canlı veritabanı sonucu alınmadı.
+
+
 Bu belge, AquaFlow'un ilk prototipten güvenilir bir satış ve operasyon yönetim platformuna dönüşmesi için izlenecek planı gösterir. Tamamlandı olarak işaretlenen maddeler repo içinde temel uygulama/arayüz veya şema düzeyinde mevcut olabilir; `[x]` işaretleri tek başına canlı ortamda test edildiği anlamına gelmez. Test gerektiren maddeler ayrıca not edilmiştir.
 
 
