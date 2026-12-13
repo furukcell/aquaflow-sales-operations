@@ -584,3 +584,11 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] Güncellenen SQL, Supabase SQL Editor veya izole PostgreSQL test veritabanında çalıştırılmalı.
 - [ ] Canlı constraint kolon eşleşmeleri ve `convalidated` durumları ayrıca audit çıktısıyla doğrulanmalı.
 **Test durumu:** SQL değişikliği statik olarak incelendi; PostgreSQL üzerinde çalıştırılmadı.
+
+## 2026-12-13 — İlişkisel audit constraint tanım doğrulaması
+- [x] Beklenen 23 composite FK envanterine child kolonları, parent tablo ve parent kolonları eklendi.
+- [x] Audit raporu aynı isimli fakat yanlış tablo/kolon eşleşmesine sahip constraint'leri artık `MISMATCHED` olarak ayırıyor; doğru eşleşmeler için `VALIDATED` / `NOT VALIDATED`, bulunmayanlar için `MISSING` gösteriyor.
+- [x] Gerçek constraint tanımı `pg_get_constraintdef` ile rapora eklendi; audit salt-okunur kaldı.
+- [ ] SQL Supabase/PostgreSQL üzerinde çalıştırılmalı; katalog sonuçları canlı şemada doğrulanmalı.
+- [ ] Legacy ilişki ihlalleri sıfırlanmadan constraint'ler VALIDATE edilmemeli.
+**Test durumu:** Değişiklik GitHub dosyasına commit edildi ve envanter, mevcut RLS katalog testindeki 23 eşleşmeyle karşılaştırıldı. PostgreSQL/Supabase üzerinde çalıştırılmadı.
