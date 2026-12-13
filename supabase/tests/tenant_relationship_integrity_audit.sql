@@ -94,40 +94,44 @@ order by check_name, record_id;
 -- but existing rows remain unverified until VALIDATE CONSTRAINT is run.
 -- Drive this report from the expected inventory so missing constraints are visible;
 -- scope each lookup by schema, child table, and constraint name.
-with expected(table_name, constraint_name) as (
+with expected(table_name, constraint_name, child_columns, parent_table, parent_columns) as (
   values
-    ('offers','offers_customer_company_fk'),
-    ('orders','orders_customer_company_fk'),
-    ('orders','orders_offer_company_fk'),
-    ('orders','orders_offer_customer_fk'),
-    ('contracts','contracts_customer_company_fk'),
-    ('contracts','contracts_order_customer_fk'),
-    ('shipments','shipments_customer_company_fk'),
-    ('shipments','shipments_order_customer_fk'),
-    ('shipments','shipments_contract_customer_fk'),
-    ('payments','payments_customer_company_fk'),
-    ('payments','payments_order_customer_fk'),
-    ('documents','documents_customer_company_fk'),
-    ('documents','documents_offer_company_fk'),
-    ('documents','documents_offer_customer_fk'),
-    ('documents','documents_order_company_fk'),
-    ('documents','documents_order_customer_fk'),
-    ('documents','documents_contract_company_fk'),
-    ('documents','documents_contract_customer_fk'),
-    ('documents','documents_shipment_company_fk'),
-    ('documents','documents_shipment_customer_fk'),
-    ('offer_items','offer_items_offer_company_fk'),
-    ('order_items','order_items_order_company_fk'),
-    ('contract_files','contract_files_contract_company_fk')
+    ('offers','offers_customer_company_fk','customer_id,company_id','customers','id,company_id'),
+    ('orders','orders_customer_company_fk','customer_id,company_id','customers','id,company_id'),
+    ('orders','orders_offer_company_fk','offer_id,company_id','offers','id,company_id'),
+    ('orders','orders_offer_customer_fk','offer_id,company_id,customer_id','offers','id,company_id,customer_id'),
+    ('contracts','contracts_customer_company_fk','customer_id,company_id','customers','id,company_id'),
+    ('contracts','contracts_order_customer_fk','order_id,company_id,customer_id','orders','id,company_id,customer_id'),
+    ('shipments','shipments_customer_company_fk','customer_id,company_id','customers','id,company_id'),
+    ('shipments','shipments_order_customer_fk','order_id,company_id,customer_id','orders','id,company_id,customer_id'),
+    ('shipments','shipments_contract_customer_fk','contract_id,company_id,customer_id','contracts','id,company_id,customer_id'),
+    ('payments','payments_customer_company_fk','customer_id,company_id','customers','id,company_id'),
+    ('payments','payments_order_customer_fk','order_id,company_id,customer_id','orders','id,company_id,customer_id'),
+    ('documents','documents_customer_company_fk','customer_id,company_id','customers','id,company_id'),
+    ('documents','documents_offer_company_fk','offer_id,company_id','offers','id,company_id'),
+    ('documents','documents_offer_customer_fk','offer_id,company_id,customer_id','offers','id,company_id,customer_id'),
+    ('documents','documents_order_company_fk','order_id,company_id','orders','id,company_id'),
+    ('documents','documents_order_customer_fk','order_id,company_id,customer_id','orders','id,company_id,customer_id'),
+    ('documents','documents_contract_company_fk','contract_id,company_id','contracts','id,company_id'),
+    ('documents','documents_contract_customer_fk','contract_id,company_id,customer_id','contracts','id,company_id,customer_id'),
+    ('documents','documents_shipment_company_fk','shipment_id,company_id','shipments','id,company_id'),
+    ('documents','documents_shipment_customer_fk','shipment_id,company_id,customer_id','shipments','id,company_id,customer_id'),
+    ('offer_items','offer_items_offer_company_fk','offer_id,company_id','offers','id,company_id'),
+    ('order_items','order_items_order_company_fk','order_id,company_id','orders','id,company_id'),
+    ('contract_files','contract_files_contract_company_fk','contract_id,company_id','contracts','id,company_id')
 )
 select
   e.constraint_name,
   format('public.%I', e.table_name) as table_name,
   case
     when c.oid is null then 'MISSING'
+    when not mapping.matches then 'MISMATCHED'
     when c.convalidated then 'VALIDATED'
     else 'NOT VALIDATED'
-  end as validation_status
+  end as validation_status,
+  e.child_columns as expected_child_columns,
+  format('public.%I(%s)', e.parent_table, e.parent_columns) as expected_parent,
+  case when c.oid is not null then pg_get_constraintdef(c.oid) end as actual_definition
 from expected e
 left join pg_namespace n on n.nspname = 'public'
 left join pg_class t on t.relnamespace = n.oid and t.relname = e.table_name
@@ -135,4 +139,24 @@ left join pg_constraint c
   on c.conrelid = t.oid
  and c.conname = e.constraint_name
  and c.contype = 'f'
+cross join lateral (
+  select
+    c.oid is not null
+    and exists (
+      select 1
+      from pg_class parent_table
+      join pg_namespace parent_schema on parent_schema.oid = parent_table.relnamespace
+      where parent_table.oid = c.confrelid
+        and parent_schema.nspname = 'public'
+        and parent_table.relname = e.parent_table
+        and (select string_agg(a.attname, ',' order by k.ordinality)
+             from unnest(c.conkey) with ordinality k(attnum, ordinality)
+             join pg_attribute a on a.attrelid = c.conrelid and a.attnum = k.attnum)
+            = e.child_columns
+        and (select string_agg(a.attname, ',' order by k.ordinality)
+             from unnest(c.confkey) with ordinality k(attnum, ordinality)
+             join pg_attribute a on a.attrelid = c.confrelid and a.attnum = k.attnum)
+            = e.parent_columns
+    ) as matches
+) mapping
 order by e.table_name, e.constraint_name;
