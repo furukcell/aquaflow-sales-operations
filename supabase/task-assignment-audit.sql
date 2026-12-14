@@ -6,7 +6,7 @@ select
   t.assigned_to,
   p.company_id as assignee_company_id
 from public.tasks t
-join public.profiles p on p.id=t.assigned_to
+left join public.profiles p on p.id=t.assigned_to
 where t.assigned_to is not null
-  and t.company_id is distinct from p.company_id
+  and (p.id is null or t.company_id is distinct from p.company_id)
 order by t.created_at, t.id;
