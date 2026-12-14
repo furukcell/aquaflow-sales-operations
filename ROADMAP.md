@@ -592,3 +592,9 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] SQL Supabase/PostgreSQL üzerinde çalıştırılmalı; katalog sonuçları canlı şemada doğrulanmalı.
 - [ ] Legacy ilişki ihlalleri sıfırlanmadan constraint'ler VALIDATE edilmemeli.
 **Test durumu:** Değişiklik GitHub dosyasına commit edildi ve envanter, mevcut RLS katalog testindeki 23 eşleşmeyle karşılaştırıldı. PostgreSQL/Supabase üzerinde çalıştırılmadı.
+
+
+## 2026-12-14 — Task assignee tenant audit completeness
+- [x] Task assignment audit now uses LEFT JOIN and reports both missing assignee profiles and cross-tenant assignments; the audit remains read-only.
+- [ ] Run the audit in the target Supabase environment and review every returned row before validating `tasks_assignee_company_fk`.
+**Test status:** SQL diff was checked against the existing audit query; it was not executed against PostgreSQL/Supabase in this run.
