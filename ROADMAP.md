@@ -598,3 +598,11 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] Task assignment audit now uses LEFT JOIN and reports both missing assignee profiles and cross-tenant assignments; the audit remains read-only.
 - [ ] Run the audit in the target Supabase environment and review every returned row before validating `tasks_assignee_company_fk`.
 **Test status:** SQL diff was checked against the existing audit query; it was not executed against PostgreSQL/Supabase in this run.
+
+
+## 2026-12-15 — Task assignment tenant constraint catalog audit
+- [x] `supabase/tests/task_assignment_constraint_audit.sql` eklendi; `profiles_id_company_uq` destekleyici unique index'inin tam olarak (id, company_id) kolonlarını kapsadığını, unique/valid/ready olduğunu ve partial olmadığını salt-okunur denetler.
+- [x] `tasks_assignee_company_fk` constraint'inin public.tasks → public.profiles yönünü ve (assigned_to, company_id) → (id, company_id) kolon sırasını doğrular; eksik/yanlış tanımı ve NOT VALID durumunu ayrı raporlar.
+- [ ] Audit SQL'i hedef Supabase veritabanında çalıştırılmalı; gerçek katalog durumu doğrulanmalı.
+- [ ] Önce task-assignment data audit sonuçları incelenmeli; ihlal yoksa FK ayrı bakım adımında VALIDATE edilmeli.
+**Test durumu:** SQL ve mevcut migration tanımı statik olarak karşılaştırıldı; PostgreSQL/Supabase üzerinde çalıştırılmadı.
