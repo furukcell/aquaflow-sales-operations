@@ -606,3 +606,8 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [ ] Audit SQL'i hedef Supabase veritabanında çalıştırılmalı; gerçek katalog durumu doğrulanmalı.
 - [ ] Önce task-assignment data audit sonuçları incelenmeli; ihlal yoksa FK ayrı bakım adımında VALIDATE edilmeli.
 **Test durumu:** SQL ve mevcut migration tanımı statik olarak karşılaştırıldı; PostgreSQL/Supabase üzerinde çalıştırılmadı.
+
+## 2026-12-16 — Task assignment audit finding classification
+- [x] Read-only task assignment audit now labels each returned row as `MISSING_ASSIGNEE_PROFILE` or `CROSS_TENANT_ASSIGNEE` and includes the matched profile ID when present, making manual remediation review unambiguous.
+- [ ] Run the audit in the target Supabase environment; review every finding before validating `tasks_assignee_company_fk`.
+**Test status:** SQL change was checked against the existing LEFT JOIN predicate and migration column names; it was not executed against PostgreSQL/Supabase.
