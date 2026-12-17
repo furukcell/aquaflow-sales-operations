@@ -2,10 +2,10 @@
 -- This checks the supporting unique index and composite FK created by
 -- 20261127090000_enforce_task_assignment_tenant.sql.
 -- Run in Supabase SQL Editor with a role that can read PostgreSQL catalogs.
-with expected(object_type, object_name, table_name, columns, parent_table, parent_columns) as (
+with expected(object_type, object_name, table_name, columns, parent_table, parent_columns, expected_deferrable, expected_initially_deferred, expected_match_type) as (
   values
-    ('UNIQUE INDEX', 'profiles_id_company_uq', 'profiles', 'id,company_id', null::text, null::text),
-    ('FOREIGN KEY', 'tasks_assignee_company_fk', 'tasks', 'assigned_to,company_id', 'profiles', 'id,company_id')
+    ('UNIQUE INDEX', 'profiles_id_company_uq', 'profiles', 'id,company_id', null::text, null::text, null::boolean, null::boolean, null::text),
+    ('FOREIGN KEY', 'tasks_assignee_company_fk', 'tasks', 'assigned_to,company_id', 'profiles', 'id,company_id', false, false, 's')
 ),
 actual as (
   select
@@ -40,6 +40,9 @@ actual as (
           from unnest(con.confkey) with ordinality k(attnum, ordinality)
           join pg_attribute a on a.attrelid = parent.oid and a.attnum = k.attnum
         ) = e.parent_columns
+        and con.condeferrable = e.expected_deferrable
+        and con.condeferred = e.expected_initially_deferred
+        and con.confmatchtype = e.expected_match_type
     end as definition_matches,
     con.convalidated
   from expected e
