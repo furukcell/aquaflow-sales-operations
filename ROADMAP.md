@@ -611,3 +611,9 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] Read-only task assignment audit now labels each returned row as `MISSING_ASSIGNEE_PROFILE` or `CROSS_TENANT_ASSIGNEE` and includes the matched profile ID when present, making manual remediation review unambiguous.
 - [ ] Run the audit in the target Supabase environment; review every finding before validating `tasks_assignee_company_fk`.
 **Test status:** SQL change was checked against the existing LEFT JOIN predicate and migration column names; it was not executed against PostgreSQL/Supabase.
+
+
+## 2026-12-17 — Task assignment FK enforcement flags audit
+- [x] Read-only catalog audit now also checks that `tasks_assignee_company_fk` is non-deferrable, not initially deferred, and uses PostgreSQL SIMPLE match semantics, matching the migration defaults explicitly.
+- [ ] Run the task-assignment catalog audit in the target Supabase database and review its reported status before any validation or remediation.
+**Test status:** SQL was statically compared with the migration; no PostgreSQL/Supabase execution was performed in this run.
