@@ -617,3 +617,9 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] Read-only catalog audit now also checks that `tasks_assignee_company_fk` is non-deferrable, not initially deferred, and uses PostgreSQL SIMPLE match semantics, matching the migration defaults explicitly.
 - [ ] Run the task-assignment catalog audit in the target Supabase database and review its reported status before any validation or remediation.
 **Test status:** SQL was statically compared with the migration; no PostgreSQL/Supabase execution was performed in this run.
+
+
+## 2026-12-18 — Task assignment audit NULL tenant-key visibility
+- [x] Read-only task assignment audit now explicitly reports `NULL_TENANT_KEY` when either the task or assignee profile tenant key is NULL, including the both-NULL case. This closes a visibility gap because PostgreSQL composite foreign keys using MATCH SIMPLE skip validation when any referencing key is NULL.
+- [ ] Run the audit against the target Supabase database; inspect all findings before any data repair or FK validation.
+**Test status:** SQL change was statically reviewed against the existing composite FK's MATCH SIMPLE semantics; not executed against PostgreSQL/Supabase.
