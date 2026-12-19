@@ -8,6 +8,14 @@ select
     when t.company_id is null or p.company_id is null then 'NULL_TENANT_KEY'
     else 'CROSS_TENANT_ASSIGNEE'
   end as issue_type,
+  -- Independent flags preserve secondary findings when issue_type prioritizes
+  -- one condition (for example, a missing profile and a NULL task tenant).
+  (p.id is null) as has_missing_assignee_profile,
+  (t.company_id is null) as has_null_task_tenant_key,
+  (p.id is not null and p.company_id is null) as has_null_assignee_tenant_key,
+  (p.id is not null and t.company_id is not null
+    and p.company_id is not null
+    and t.company_id is distinct from p.company_id) as has_cross_tenant_assignee,
   t.id as task_id,
   p.id as assignee_profile_id,
   t.company_id as task_company_id,
