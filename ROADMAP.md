@@ -1,3 +1,9 @@
+## 2026-12-19 — Task assignment audit: bağımsız bulgu bayrakları
+- [x] Read-only audit satırlarına bağımsız boolean bayraklar eklendi: eksik assignee profili, task tenant NULL, mevcut assignee profil tenant NULL ve cross-tenant atama. Böylece öncelikli `issue_type` tek bir koşulu seçse bile aynı satırdaki ikincil sorunlar kaybolmuyor.
+- [ ] Audit hedef Supabase ortamında çalıştırılmalı; dönen tüm bulgular manuel incelenmeli.
+- [ ] Bulgular temizlenmeden `tasks_assignee_company_fk` için VALIDATE veya veri düzeltmesi yapılmamalı.
+**Test durumu:** SQL, GitHub dosyasındaki önceki LEFT JOIN/WHERE koşullarıyla statik olarak gözden geçirildi; PostgreSQL/Supabase çalıştırması yapılmadı.
+
 # AquaFlow — Ürün ve Yazılım Geliştirme Yol Haritası
 
 ## 2026-12-12 — İlişkisel audit görünürlüğü
