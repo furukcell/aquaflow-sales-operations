@@ -5,7 +5,8 @@
 select
   case
     when p.id is null then 'MISSING_ASSIGNEE_PROFILE'
-    when t.company_id is null or p.company_id is null then 'NULL_TENANT_KEY'
+    when t.company_id is null then 'NULL_TASK_TENANT_KEY'
+    when p.company_id is null then 'NULL_ASSIGNEE_TENANT_KEY'
     else 'CROSS_TENANT_ASSIGNEE'
   end as issue_type,
   -- Independent flags preserve secondary findings when issue_type prioritizes
