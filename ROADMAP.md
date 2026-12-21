@@ -629,3 +629,8 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] Read-only task assignment audit now explicitly reports `NULL_TENANT_KEY` when either the task or assignee profile tenant key is NULL, including the both-NULL case. This closes a visibility gap because PostgreSQL composite foreign keys using MATCH SIMPLE skip validation when any referencing key is NULL.
 - [ ] Run the audit against the target Supabase database; inspect all findings before any data repair or FK validation.
 **Test status:** SQL change was statically reviewed against the existing composite FK's MATCH SIMPLE semantics; not executed against PostgreSQL/Supabase.
+
+## 2026-12-21 — Task assignment audit NULL tenant bulgularını ayrıştırma
+- [x] Öncelikli `issue_type`, görev tenant anahtarı NULL ise `NULL_TASK_TENANT_KEY`, mevcut assignee profilinin tenant anahtarı NULL ise `NULL_ASSIGNEE_TENANT_KEY` gösterecek şekilde ayrıştırıldı; bağımsız boolean bulgu bayrakları korundu.
+- [ ] Audit hedef Supabase ortamında çalıştırılmalı; dönen kayıtlar manuel incelenmeden veri düzeltmesi veya FK VALIDATE yapılmamalı.
+**Test durumu:** CASE sıralaması ve mevcut WHERE koşulları statik incelendi; PostgreSQL/Supabase üzerinde çalıştırılmadı.
