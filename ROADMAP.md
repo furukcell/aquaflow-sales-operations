@@ -1,3 +1,8 @@
+## 2026-12-22 — Task assignment catalog audit: actual definition diagnostics
+- [x] Read-only catalog report now includes actual index/FK child columns, actual FK reference columns/table, and actual deferrability/MATCH flags alongside expected values and status, making `MISMATCHED` results diagnosable from one report.
+- [ ] Run the updated catalog audit in the target Supabase SQL Editor and confirm actual definitions and validation state.
+**Test status:** Reviewed statically against the existing migration/catalog query; not executed against PostgreSQL/Supabase in this run.
+
 ## 2026-12-19 — Task assignment audit: bağımsız bulgu bayrakları
 - [x] Read-only audit satırlarına bağımsız boolean bayraklar eklendi: eksik assignee profili, task tenant NULL, mevcut assignee profil tenant NULL ve cross-tenant atama. Böylece öncelikli `issue_type` tek bir koşulu seçse bile aynı satırdaki ikincil sorunlar kaybolmuyor.
 - [ ] Audit hedef Supabase ortamında çalıştırılmalı; dönen tüm bulgular manuel incelenmeli.
