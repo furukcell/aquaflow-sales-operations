@@ -16,7 +16,8 @@ actual as (
     case
       when e.object_type = 'UNIQUE INDEX' then
         idx.indexrelid is not null and idx.indisunique and idx.indisvalid and idx.indisready
-        and idx.indpred is null and idx.indnkeyatts = 2
+        and idx.indpred is null and idx.indexprs is null
+        and idx.indnkeyatts = 2 and idx.indnatts = idx.indnkeyatts
         and (
           select string_agg(a.attname, ',' order by k.ordinality)
           from unnest(idx.indkey) with ordinality k(attnum, ordinality)
@@ -50,6 +51,8 @@ actual as (
          from unnest(con.conkey) with ordinality k(attnum, ordinality)
          join pg_attribute a on a.attrelid = t.oid and a.attnum = k.attnum)
     end as actual_columns,
+    case when e.object_type = 'UNIQUE INDEX' and idx.indexrelid is not null
+      then pg_get_indexdef(idx.indexrelid) end as actual_index_definition,
     case when e.object_type = 'FOREIGN KEY' and con.oid is not null then
       format('%s(%s)', parent.relname,
         (select string_agg(a.attname, ',' order by k.ordinality)
