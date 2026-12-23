@@ -1,3 +1,8 @@
+## 2026-12-23 — Task assignment unique-index audit precision
+- [x] Read-only catalog audit now rejects expression indexes and indexes with INCLUDE columns when checking the expected plain unique key on `profiles(id, company_id)`; it also reports the actual index DDL via `pg_get_indexdef` to aid diagnosis.
+- [ ] Run the catalog audit in the target Supabase SQL Editor and review the real index definition/constraint validation state.
+**Test status:** Statically checked against migration `20261127090000_enforce_task_assignment_tenant.sql`; SQL not executed against PostgreSQL/Supabase in this run.
+
 ## 2026-12-22 — Task assignment catalog audit: actual definition diagnostics
 - [x] Read-only catalog report now includes actual index/FK child columns, actual FK reference columns/table, and actual deferrability/MATCH flags alongside expected values and status, making `MISMATCHED` results diagnosable from one report.
 - [ ] Run the updated catalog audit in the target Supabase SQL Editor and confirm actual definitions and validation state.
