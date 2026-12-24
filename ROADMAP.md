@@ -644,3 +644,9 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] Öncelikli `issue_type`, görev tenant anahtarı NULL ise `NULL_TASK_TENANT_KEY`, mevcut assignee profilinin tenant anahtarı NULL ise `NULL_ASSIGNEE_TENANT_KEY` gösterecek şekilde ayrıştırıldı; bağımsız boolean bulgu bayrakları korundu.
 - [ ] Audit hedef Supabase ortamında çalıştırılmalı; dönen kayıtlar manuel incelenmeden veri düzeltmesi veya FK VALIDATE yapılmamalı.
 **Test durumu:** CASE sıralaması ve mevcut WHERE koşulları statik incelendi; PostgreSQL/Supabase üzerinde çalıştırılmadı.
+
+
+## 2026-12-24 — Tenant NULL company_id audit
+- [x] Added a read-only SQL audit listing tenant-owned business rows with `company_id IS NULL` across customers, offers, orders, contracts, shipments, payments, documents, offer items, order items, and contract files; output is limited to table name and record ID.
+- [ ] Run in the target Supabase SQL Editor; inspect findings before any data repair or FK validation.
+**Test status:** SQL reviewed statically against the table inventory used by the existing tenant relationship migration; not executed against PostgreSQL/Supabase in this run.
