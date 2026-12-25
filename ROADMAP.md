@@ -650,3 +650,9 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] Added a read-only SQL audit listing tenant-owned business rows with `company_id IS NULL` across customers, offers, orders, contracts, shipments, payments, documents, offer items, order items, and contract files; output is limited to table name and record ID.
 - [ ] Run in the target Supabase SQL Editor; inspect findings before any data repair or FK validation.
 **Test status:** SQL reviewed statically against the table inventory used by the existing tenant relationship migration; not executed against PostgreSQL/Supabase in this run.
+
+
+## 2026-12-25 — NULL tenant audit kapsamına tasks eklendi
+- [x] `supabase/tests/tenant_null_company_id_audit.sql` artık `public.tasks` kayıtlarını da `company_id IS NULL` açısından tarıyor; rapor hâlâ yalnızca tablo adı ve kayıt ID'si döndürüyor.
+- [ ] Audit hedef Supabase SQL Editor'da çalıştırılmalı; bulgular incelenmeden veri düzeltmesi veya FK VALIDATE yapılmamalı.
+**Test durumu:** SQL değişikliği statik olarak kontrol edildi (tasks SELECT/UNION kolu ve sıralama); PostgreSQL/Supabase üzerinde çalıştırılmadı.
