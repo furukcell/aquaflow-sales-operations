@@ -22,4 +22,6 @@ union all
 select 'order_items', id from public.order_items where company_id is null
 union all
 select 'contract_files', id from public.contract_files where company_id is null
+union all
+select 'tasks', id from public.tasks where company_id is null
 order by table_name, record_id;
