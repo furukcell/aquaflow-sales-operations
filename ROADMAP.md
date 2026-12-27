@@ -1,3 +1,8 @@
+## 2026-12-27 — Tenant RLS policy inventory diagnostics
+- [x] Added a read-only catalog inventory for the 14 tenant-scoped tables, showing RLS enabled/forced flags and each policy's command, mode, role set, USING expression, and WITH CHECK expression. Tables with no policies remain visible in the report.
+- [ ] Run the inventory in the target Supabase SQL Editor and review write-policy coverage; this report is diagnostic and does not prove runtime isolation.
+**Test status:** SQL reviewed statically for catalog joins and output fields; not executed against PostgreSQL/Supabase in this run.
+
 ## 2026-12-23 — Task assignment unique-index audit precision
 - [x] Read-only catalog audit now rejects expression indexes and indexes with INCLUDE columns when checking the expected plain unique key on `profiles(id, company_id)`; it also reports the actual index DDL via `pg_get_indexdef` to aid diagnosis.
 - [ ] Run the catalog audit in the target Supabase SQL Editor and review the real index definition/constraint validation state.
