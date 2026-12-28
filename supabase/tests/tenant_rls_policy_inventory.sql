@@ -2,6 +2,8 @@
 -- Run in Supabase SQL Editor with a privileged role.
 -- This is diagnostic only: it reports policy definitions and does not assert
 -- runtime isolation or modify grants, policies, or data.
+-- table_exists distinguishes a missing relation from a table with RLS disabled.
+-- Partitioned tables are included in the catalog lookup as well.
 
 with tenant_tables(table_name) as (
   values
@@ -11,6 +13,7 @@ with tenant_tables(table_name) as (
 )
 select
   t.table_name,
+  (c.oid is not null) as table_exists,
   coalesce(c.relrowsecurity, false) as rls_enabled,
   coalesce(c.relforcerowsecurity, false) as rls_forced,
   p.polname as policy_name,
@@ -36,6 +39,8 @@ select
   pg_get_expr(p.polwithcheck, p.polrelid) as with_check_expression
 from tenant_tables t
 left join pg_namespace n on n.nspname = 'public'
-left join pg_class c on c.relnamespace = n.oid and c.relname = t.table_name and c.relkind = 'r'
+left join pg_class c on c.relnamespace = n.oid
+  and c.relname = t.table_name
+  and c.relkind in ('r', 'p')
 left join pg_policy p on p.polrelid = c.oid
 order by t.table_name, p.polname;
