@@ -661,3 +661,10 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] `supabase/tests/tenant_null_company_id_audit.sql` artık `public.tasks` kayıtlarını da `company_id IS NULL` açısından tarıyor; rapor hâlâ yalnızca tablo adı ve kayıt ID'si döndürüyor.
 - [ ] Audit hedef Supabase SQL Editor'da çalıştırılmalı; bulgular incelenmeden veri düzeltmesi veya FK VALIDATE yapılmamalı.
 **Test durumu:** SQL değişikliği statik olarak kontrol edildi (tasks SELECT/UNION kolu ve sıralama); PostgreSQL/Supabase üzerinde çalıştırılmadı.
+
+
+## 2026-12-28 — Tenant RLS inventory relation-existence clarity
+- [x] RLS policy inventory now emits `table_exists` separately from `rls_enabled`, so missing tenant relations are not mistaken for existing tables with RLS disabled.
+- [x] Catalog lookup includes both ordinary and partitioned tables (`relkind r/p`).
+- [ ] Run the inventory in target Supabase SQL Editor and review missing relations, RLS flags, and write-policy coverage; catalog output still does not prove runtime tenant isolation.
+**Test status:** SQL reviewed statically; PostgreSQL/Supabase execution was not available in this run.
