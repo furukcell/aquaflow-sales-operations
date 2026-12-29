@@ -668,3 +668,9 @@ Durum isimleri gerçek operasyonla karşılaştırılarak netleştirilecek.
 - [x] Catalog lookup includes both ordinary and partitioned tables (`relkind r/p`).
 - [ ] Run the inventory in target Supabase SQL Editor and review missing relations, RLS flags, and write-policy coverage; catalog output still does not prove runtime tenant isolation.
 **Test status:** SQL reviewed statically; PostgreSQL/Supabase execution was not available in this run.
+
+
+## 2026-12-29 — Tenant RLS owner/bypass diagnostics
+- [x] Read-only policy inventory now reports relation kind, table owner, and whether the owner role has BYPASSRLS, alongside the existing RLS enabled/forced and policy fields. This helps flag owner-role bypass exposure for review; it does not claim to prove runtime isolation.
+- [ ] Run the inventory against the target Supabase project and review owner/bypass findings under the actual execution role.
+**Test status:** SQL changes were statically checked against the existing catalog query; PostgreSQL/Supabase execution was not available in this run.
