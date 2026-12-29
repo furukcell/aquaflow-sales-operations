@@ -16,6 +16,9 @@ select
   (c.oid is not null) as table_exists,
   coalesce(c.relrowsecurity, false) as rls_enabled,
   coalesce(c.relforcerowsecurity, false) as rls_forced,
+  c.relkind as relation_kind,
+  owner_role.rolname as table_owner,
+  coalesce(owner_role.rolbypassrls, false) as owner_role_bypasses_rls,
   p.polname as policy_name,
   case p.polcmd
     when 'r' then 'SELECT'
@@ -43,4 +46,5 @@ left join pg_class c on c.relnamespace = n.oid
   and c.relname = t.table_name
   and c.relkind in ('r', 'p')
 left join pg_policy p on p.polrelid = c.oid
+left join pg_roles owner_role on owner_role.oid = c.relowner
 order by t.table_name, p.polname;
