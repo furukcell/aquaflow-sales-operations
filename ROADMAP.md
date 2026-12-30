@@ -1,3 +1,8 @@
+## 2026-12-30 — Tenant composite FK enforcement semantics audit
+- [x] Added a read-only companion audit for the expected 23 tenant composite foreign keys; it reports missing/mismatched constraints and exposes actual DEFERRABLE, INITIALLY DEFERRED, MATCH type, and validation flags.
+- [ ] Run in the target Supabase SQL Editor; review all findings before considering FK validation or data remediation.
+**Test status:** SQL reviewed statically against the 23-name inventory in the existing relationship audit; not executed on PostgreSQL/Supabase in this run.
+
 ## 2026-12-27 — Tenant RLS policy inventory diagnostics
 - [x] Added a read-only catalog inventory for the 14 tenant-scoped tables, showing RLS enabled/forced flags and each policy's command, mode, role set, USING expression, and WITH CHECK expression. Tables with no policies remain visible in the report.
 - [ ] Run the inventory in the target Supabase SQL Editor and review write-policy coverage; this report is diagnostic and does not prove runtime isolation.
