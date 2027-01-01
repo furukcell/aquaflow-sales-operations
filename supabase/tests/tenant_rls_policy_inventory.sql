@@ -28,7 +28,11 @@ select
     when '*' then 'ALL'
     else p.polcmd::text
   end as policy_command,
-  case when p.polpermissive then 'PERMISSIVE' else 'RESTRICTIVE' end as policy_mode,
+  case
+    when p.oid is null then '(no policy)'
+    when p.polpermissive then 'PERMISSIVE'
+    else 'RESTRICTIVE'
+  end as policy_mode,
   coalesce((
     select string_agg(
       case when role_oid = 0 then 'PUBLIC'
