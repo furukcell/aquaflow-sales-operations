@@ -1,3 +1,8 @@
+## 2027-01-01 — RLS inventory no-policy diagnostic
+- [x] Fixed `policy_mode` so relations with no policy report `(no policy)` instead of being misleadingly labeled `RESTRICTIVE`; actual restrictive policies remain unchanged.
+- [ ] Re-run the read-only inventory in the target Supabase SQL Editor and review tables with no policies separately from tables with restrictive policies.
+**Test status:** Change reviewed statically against the LEFT JOIN behavior; not executed against PostgreSQL/Supabase in this run.
+
 ## 2026-12-30 — Tenant composite FK enforcement semantics audit
 - [x] Added a read-only companion audit for the expected 23 tenant composite foreign keys; it reports missing/mismatched constraints and exposes actual DEFERRABLE, INITIALLY DEFERRED, MATCH type, and validation flags.
 - [ ] Run in the target Supabase SQL Editor; review all findings before considering FK validation or data remediation.
