@@ -1,3 +1,8 @@
+## 2027-01-02 — CI lint coverage
+- [x] Added the existing `npm run lint` script to the `AquaFlow CI` validation job after dependency installation and before type-check/build, so lint regressions are checked on pushes and pull requests to `main`.
+- [ ] Confirm the new workflow run completes successfully; existing CI previously ran TypeScript and production build but did not invoke the lint script.
+**Test status:** Workflow YAML change reviewed against the existing package script and CI job; no local lint, TypeScript, or production build was run in this automation turn.
+
 ## 2027-01-01 — RLS inventory no-policy diagnostic
 - [x] Fixed `policy_mode` so relations with no policy report `(no policy)` instead of being misleadingly labeled `RESTRICTIVE`; actual restrictive policies remain unchanged.
 - [ ] Re-run the read-only inventory in the target Supabase SQL Editor and review tables with no policies separately from tables with restrictive policies.
